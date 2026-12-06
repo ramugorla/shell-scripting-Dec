@@ -27,9 +27,9 @@ echo "script is executed at: $TIMESTAMP"
 FUNC_NAME(){
     if [ $1 -ne 0 ]
     then 
-        echo -e "$2 $R ... failed $N"
+        echo -e "$2 $R ... failed $N" &>>$LOG_FILE_NAME
     else
-        echo -e "$2 $G ... success $N"
+        echo -e "$2 $G ... success $N" &>>$LOG_FILE_NAME
     fi 
 }
 
@@ -49,5 +49,5 @@ then
     dnf install git -y &>>$LOG_FILE_NAME
     FUNC_NAME $? "installing git" 
 else
-    echo -e "git is $Y ... already installed $N"
+    echo -e "git is $Y ... already installed $N" &>>$LOG_FILE_NAME
 fi
