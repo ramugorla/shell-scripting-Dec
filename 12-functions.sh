@@ -20,9 +20,9 @@ echo "script is executed at: $TIMESTAMP"
 FUNC_NAME(){
     if [ $1 -ne 0 ]
     then 
-        echo "$2 ... failed"
+        echo -e "$2 $R ... failed $N"
     else
-        echo "$2 ... success"
+        echo -e "$2 $G ... success $N"
     fi 
 }
 
@@ -31,16 +31,16 @@ dnf list installed mysql
 if [ $? -ne 0 ]
 then
     dnf install mysql -y 
-    FUNC_NAME $? installing mysql 
+    FUNC_NAME $? "installing mysql" 
 else
-    echo "Mysql is already installed"
+    echo -e "Mysql is  $Y ... already installed $N"
 fi 
 
 dnf list installed git 
 if [ $? -ne 0 ]
 then
     dnf install git -y 
-    FUNC_NAME $? installing git 
+    FUNC_NAME $? "installing git" 
 else
-    echo "git is already installed"
+    echo -e "git is $Y ... already installed $N"
 fi
