@@ -6,7 +6,6 @@ G="\e[32m"
 Y="\e[33m"
 N="\e[37m"
 
-
 LOGS_FOLDER="/home/ec2-user/shell-logs"
 LOG_FILE=$(echo $0 | cut -d "." -f1)
 TIMESTAMP=$(date +%Y-%m-%d-%H-%M-%S)
@@ -38,7 +37,7 @@ do
     then 
         dnf install $package -y 
         VALIDATE $? "Installing $package"
-        #exit 1  inside the for loop.As soon as the first package (for example, nginx) is installed successfully, your script executes: 
+        exit 1 
     else
         echo -e "$package is already ... $Y Installed $N"
     fi
