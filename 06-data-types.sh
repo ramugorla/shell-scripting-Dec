@@ -5,7 +5,7 @@ NUMBER2=$2
 
 TIMESTAMP=$(date)
 
-SUM=$(( $NUMBER1 + $NUMBER2 ))
+SUM=$(($NUMBER1 + $NUMBER2))
 
 echo "Script is executed at: $TIMESTAMP"
 
