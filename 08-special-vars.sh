@@ -7,5 +7,6 @@ echo "current user home directory: $HOME"
 echo "current script user name: $USER"
 echo "present working directory: $PWD"
 echo "Process ID of current script: $$"
+sleep 100 &
 echo "Process ID of last command in background: $!"
 
