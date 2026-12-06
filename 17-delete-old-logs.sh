@@ -8,5 +8,5 @@ mkdir -p $SOURCE_DIR
 
 Files=$(find $SOURCE_DIR -name *.log)
 
-echo "Files to be deleted: $Files | cut -d "/" -f4"
+echo "Files to be deleted: $Files | cut -d '/' -f4"
 
