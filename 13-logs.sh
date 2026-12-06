@@ -31,6 +31,7 @@ FUNC_NAME(){
     fi 
 }
 
+mkdir -p $LOGS_FOLDER
 
 dnf list installed mysql 
 if [ $? -ne 0 ]
