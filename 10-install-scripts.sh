@@ -2,6 +2,11 @@
 
 USERID=$( id -u)
 
+R="\e[31m"
+G="\e[32m"
+Y="\e[33m"
+N="\e[0m"
+
 #echo "User ID is: $USERID"
 
 TIMESTAMP=$(date)
@@ -18,16 +23,16 @@ dnf install mysql -y
 
 if [ $? -ne 0 ]
 then
-    echo "Installing Mysql ... Failed"
+    echo -e "Installing Mysql $R ...  Failed $N"
 else
-    echo "Installing Mysql ... Success"
+    echo -e "Installing Mysql $G ... Success $N"
 fi 
 
 dnf install git -y 
 
 if [ $? -ne 0 ]
 then 
-    echo "Installing Git ... Failed"
+    echo -e "Installing Git $R ... Failed $N"
 else
-    echo "Installing Git ... Success"
+    echo -e "Installing Git $G ... Success $N"
 fi 
