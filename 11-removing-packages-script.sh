@@ -27,6 +27,7 @@ then
     if [ $? -ne 0 ]
     then 
         echo -e "Removing mysql $R ... Failed $N"
+        exit 1 
     else
         echo -e "Removing mysql $G ... Success $N"
     fi 
@@ -42,6 +43,7 @@ then
     if [ $? -ne 0 ]
     then 
         echo -e "Removing git $R ... Failed $N"
+        exit 1
     else
         echo -e "Removing git $G ... Success $N"
     fi 
