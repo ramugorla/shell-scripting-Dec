@@ -20,25 +20,27 @@ fi
 
 mkdir -p $LOGS_FOLDER
 
-FUNC_NAME(){
+VALIDATE(){
     if [ $1 -ne 0 ]
-    then
-        echo -e "$2 ... $R Failed $N"
+    then 
+        echo -e "$2 ... $R FAILURE $N"
         exit 1
     else
-        echo -e "$2 ... $G Success $N"
+        echo -e "$2 ... $G SUCCESS $N"
     fi 
 }
 
 
 for package in $@
 do 
-    dnf list installed $package &>>LOG_FILE_NAME
+    dnf list installed $package
     if [ $? -ne 0 ]
-    then
-        dnf install $package -y  &>>LOG_FILE_NAME
-        FUNC_NAME $? "Installing $package"
+    then 
+        dnf install $package -y 
+        VALIDATE $? "Installing $package"
+        #exit 1  inside the for loop.As soon as the first package (for example, nginx) is installed successfully, your script executes: 
     else
-        echo -e "$package is ... $Y already installed $N"
-    fi 
-done 
+        echo -e "$package is already ... $Y Installed $N"
+    fi
+
+done
