@@ -26,11 +26,25 @@ then
     dnf remove mysql -y
     if [ $? -ne 0 ]
     then 
-        echo "Removing mysql ... Failed"
+        echo -e "Removing mysql $R ... Failed $N"
     else
-        echo "Removing mysql ... Success"
+        echo -e "Removing mysql $G ... Success $N"
     fi 
 else
     echo "Mysql is not ... installed"
 fi 
 
+
+dnf list installed git 
+if [ $? -eq 0 ]
+then
+    dnf remove git -y
+    if [ $? -ne 0 ]
+    then 
+        echo -e "Removing git $R ... Failed $N"
+    else
+        echo -e "Removing git $G ... Success $N"
+    fi 
+else
+    echo "git is not ... installed"
+fi 
