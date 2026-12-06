@@ -11,6 +11,6 @@ Files=$(find $SOURCE_DIR -name *.log)
 while read -r file
 do
     echo "Files to be deleted: $Files"
-    rm -rf $Files
+    echo "Files deleted: rm -rf $Files"
 
 done <<<$Files
