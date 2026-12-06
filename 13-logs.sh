@@ -10,7 +10,7 @@ N="\e[0m"
 LOGS_FOLDER="/home/ec2-user/shellscript-logs"
 LOG_FILE=$(echo $0 | cut -d "." -f1)
 TIMESTAMP=$(date +%Y-%m-%d-%H-%M-%S)
-LOG_FILE_NAME="$LOGS_FOLDER/$LOG_FILE/$TIMESTAMP"
+LOG_FILE_NAME="$LOGS_FOLDER/$LOG_FILE-$TIMESTAMP"
 
 if [ $USERID -ne 0 ]
 then 
@@ -35,7 +35,7 @@ FUNC_NAME(){
 
 
 dnf list installed mysql 
-if [ $? -eq 0 ]
+if [ $? -ne 0 ]
 then
     dnf install mysql -y  &>>$LOG_FILE_NAME
     FUNC_NAME $? "installing mysql" 
@@ -44,7 +44,7 @@ else
 fi 
 
 dnf list installed git 
-if [ $? -eq 0 ]
+if [ $? -ne 0 ]
 then
     dnf install git -y &>>$LOG_FILE_NAME
     FUNC_NAME $? "installing git" 
