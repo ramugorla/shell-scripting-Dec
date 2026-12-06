@@ -32,12 +32,11 @@ VALIDATE(){
 
 for package in $@
 do 
-    dnf list installed $package
+    dnf list installed $package &>>$LOG_FILE_NAME
     if [ $? -ne 0 ]
     then 
-        dnf install $package -y 
-        VALIDATE $? "Installing $package"
-        exit 1 
+        dnf install $package -y  &>>$LOG_FILE_NAME
+        VALIDATE $? "Installing $package" 
     else
         echo -e "$package is already ... $Y Installed $N"
     fi
