@@ -2,8 +2,16 @@
 
 echo "Please enter your user name:: "
 
-read USERNAME 
+read -s USERNAME 
+
+echo "username is:: $USERNAME"
 
 echo "Please enter your password:: "
 
-read PASSWORD 
+
+#  -s will hide your prompt
+
+
+read -s PASSWORD 
+
+echo "Password is:: ${PASSWORD}"
