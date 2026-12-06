@@ -18,6 +18,8 @@ then
     exit 1
 fi 
 
+mkdir -p $LOGS_FOLDER
+
 TIMESTAMP=$(date)
 
 echo "script is executed at: $TIMESTAMP"
@@ -31,7 +33,6 @@ FUNC_NAME(){
     fi 
 }
 
-mkdir -p $LOGS_FOLDER
 
 dnf list installed mysql 
 if [ $? -ne 0 ]
