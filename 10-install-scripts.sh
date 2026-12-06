@@ -14,7 +14,7 @@ fi
 
 echo "Script is excuting at: $TIMESTAMP"
 
-dnf install mysqll -y 
+dnf install mysql -y 
 
 if [ $? -ne 0 ]
 then
@@ -23,4 +23,11 @@ else
     echo "Installing Mysql ... Success"
 fi 
 
+dnf install git -y 
 
+if [ $? -ne 0 ]
+then 
+    echo "Installing Mysql ... Failed"
+else
+    echo "Installing Mysql ... Success"
+fi 
