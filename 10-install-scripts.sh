@@ -2,7 +2,7 @@
 
 USERID=$( id -u)
 
-echo "User ID is: $USERID"
+#echo "User ID is: $USERID"
 
 TIMESTAMP=$(date)
 
@@ -27,7 +27,7 @@ dnf install git -y
 
 if [ $? -ne 0 ]
 then 
-    echo "Installing Mysql ... Failed"
+    echo "Installing Git ... Failed"
 else
-    echo "Installing Mysql ... Success"
+    echo "Installing Git ... Success"
 fi 
