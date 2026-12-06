@@ -40,7 +40,7 @@ then
     dnf install mysql -y  &>>$LOG_FILE_NAME
     FUNC_NAME $? "installing mysql" 
 else
-    echo -e "Mysql is  $Y ... already installed $N"
+    echo -e "Mysql is  $Y ... already installed $N"  $N" &>>$LOG_FILE_NAME
 fi 
 
 dnf list installed git 
