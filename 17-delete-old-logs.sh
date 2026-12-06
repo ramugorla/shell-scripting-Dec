@@ -10,7 +10,8 @@ Files=$(find $SOURCE_DIR -name *.log)
 
 while read -r file
 do
-    echo "Files to be deleted: $Files"
-    echo "Files deleted: rm -rf $Files"
+    echo "deleting_files: $file"
+    rm -rf $file
+    echo "Deleted_files: $file"
 
 done <<<$Files
